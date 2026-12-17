@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -22,6 +22,32 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.parts = []
+                  self.current = None
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and dict(attrs).get("src") is None:
+                      self.current = []
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.current is not None:
+                      self.parts.append("".join(self.current))
+                      self.current = None
+          parser = Scripts()
+          parser.feed(open("index.html", encoding="utf-8").read())
+          open("/tmp/detective-mehul.js", "w", encoding="utf-8").write("\\n".join(parser.parts))
+          PY
+          node --check /tmp/detective-mehul.js
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
