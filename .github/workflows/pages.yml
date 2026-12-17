@@ -45,7 +45,7 @@ jobs:
                       self.current = None
           parser = Scripts()
           parser.feed(open("index.html", encoding="utf-8").read())
-          open("/tmp/detective-mehul.js", "w", encoding="utf-8").write("\\n".join(parser.parts))
+          open("/tmp/detective-mehul.js", "w", encoding="utf-8").write("\n".join(parser.parts))
           PY
           node --check /tmp/detective-mehul.js
       - name: Upload static site
