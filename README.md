@@ -16,7 +16,7 @@ A browser-first cartoon detective puzzle game. First playable episode: **Case 00
 
 ## GitHub Pages deployment
 
-A workflow at `.github/workflows/pages.yml` deploys the repository root when code is pushed to `main`.
+A workflow at `.github/workflows/pages.yml` checks inline JavaScript syntax and deploys the repository root when code is pushed to `main`.
 
 1. Open **Settings → Pages** in this repository.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
