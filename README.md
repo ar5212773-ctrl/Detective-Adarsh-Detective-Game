@@ -1,40 +1,64 @@
-# Detective Mehul — An Original Mystery Game
+# Detective Mehul — Original 2D Mystery Game
 
-A browser-first 2D cartoon detective puzzle game. The first playable case is **Case 001: The Vanishing Sapphire**.
+A browser-first cartoon detective puzzle game. First playable episode: **Case 001 — The Vanishing Sapphire**.
 
 ## Current build
 
 - Original illustrated Royal Haveli investigation scene.
-- Four clickable clues and a case evidence board.
-- Three suspects with branching question/answer interactions.
+- Four clickable clues and an evidence board.
+- Three suspects with interactive interviews and dialogue choices.
 - Final deduction and case-complete screen.
-- Responsive desktop/mobile layout.
-- Local save using browser localStorage.
-- Optional sound cues generated in-browser.
-- No external game assets or copyrighted story/video content.
+- Responsive desktop and mobile layout.
+- Local progress saving plus Supabase cloud progress for signed-in players.
+- Email/password account creation and sign-in.
+- Google OAuth button (requires enabling Google provider in Supabase).
+- No external game images, copied stories, or video content.
 
-## Run locally
+## GitHub Pages deployment
 
-Open `index.html` in a modern browser, or serve this folder with any static web server.
+A workflow at `.github/workflows/pages.yml` deploys the repository root when code is pushed to `main`.
 
-## GitHub Pages
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Save. Subsequent pushes to `main` deploy automatically.
 
-In the repository, open **Settings → Pages**. Select **Deploy from a branch**, choose **main** and **/(root)**, then Save. The expected URL is:
+Expected URL: https://ar5212773-ctrl.github.io/Detective-Adarsh-Detective-Game/
+
+## Supabase project
+
+Project URL: `https://knjisjycgxawptlawzpt.supabase.co`
+
+The `player_profiles` and `game_progress` tables have been created. Both have RLS enabled. Only authenticated users can access their own rows; anonymous table access has been revoked. The browser uses the Supabase **publishable** key only.
+
+### Authentication settings
+
+In **Supabase → Authentication → URL Configuration** add this to the Redirect URLs allow list:
 
 `https://ar5212773-ctrl.github.io/Detective-Adarsh-Detective-Game/`
 
-GitHub Pages must be enabled in repository settings before this URL is live.
+Email/password sign-in and sign-up are wired in the website. When email confirmation is enabled, users need to confirm their email before signing in.
 
-## Supabase backend (next phase)
+### Enable Google sign-in
 
-The SQL starter schema is in `supabase/schema.sql`. It creates private per-user profile and game-progress tables with Row Level Security. Apply it in the Supabase SQL Editor, then provide the Supabase Project URL and publishable/anon key to wire up authentication and cloud saves.
+1. In Supabase, open **Authentication → Sign In / Providers → Google**.
+2. Create a Web OAuth client in Google Cloud Console.
+3. Add the website origin `https://ar5212773-ctrl.github.io` as an authorized JavaScript origin.
+4. Add the Supabase callback URL shown in the Google provider panel as an authorized redirect URI in Google Cloud.
+5. Paste the Google Client ID and Client Secret in the Supabase Google provider settings and enable the provider.
 
-Do not put a service-role key in browser code.
+## Run locally
 
-## Roadmap
+Open `index.html` in a modern browser or serve the repository root with a static web server. Add your local origin to the Supabase redirect URL allow list before testing OAuth locally.
 
-1. Supabase email/Google sign-in and per-user cloud saves.
-2. Character movement/idle/walk animations and expressive dialogue scenes.
-3. More cases with unique locations, puzzles, evidence chains and endings.
-4. Audio/music, accessibility settings and quality testing.
-5. Optional multiplayer investigation rooms after the single-player case system is stable.
+## Security
+
+- Never put the Supabase service-role or secret key in browser JavaScript.
+- The publishable key in `index.html` is designed for public clients; RLS is the authorization boundary.
+- Do not commit OAuth client secrets.
+
+## Next development
+
+1. Character walking and richer idle/gesture animation.
+2. Additional cases, locations, evidence chains and endings.
+3. Sound design, settings and accessibility.
+4. Multiplayer investigation rooms after single-player progression is stable.
