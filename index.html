@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Detective Mehul: an original cartoon mystery investigation game.">
+<title>Detective Mehul — Case 001: The Vanishing Sapphire</title>
+<style>
+:root{--bg:#0d141d;--panel:#172330;--panel2:#203142;--line:#35495b;--cream:#f5eddd;--muted:#9cabb8;--gold:#e8b765;--mint:#84d1aa;--shadow:0 18px 48px #0007}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#2a4054,#101a25 55%,#0a1017);color:var(--cream);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.app{max-width:1480px;margin:auto;padding:18px 22px 28px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px 2px 17px;border-bottom:1px solid #364758}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#f0ca7b,#b66e43);display:grid;place-items:center;color:#17222d;font-weight:1000;box-shadow:0 5px 20px #d68a4b35}.brand strong{font-size:13px;letter-spacing:.17em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em;margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#1a2937;border-radius:9px;padding:9px 12px;font-size:11px}.btn:hover{border-color:var(--gold)}.pill{color:var(--gold);border:1px solid #80633d;border-radius:99px;padding:8px 12px;font-size:9px;letter-spacing:.12em}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;padding:19px 2px 4px}.eyebrow{color:#aebac5;font-size:9px;font-weight:850;letter-spacing:.2em}.intro h1{font:600 clamp(27px,3vw,37px) Georgia,serif;margin:6px 0}.intro p{font-size:11px;color:var(--muted);margin:0}.hint{background:#1b2b39;border:1px solid #405568;border-radius:10px;padding:10px 12px;color:#c7d1d7;font-size:10px}.hint b{color:var(--gold)}.layout{display:grid;grid-template-columns:218px minmax(0,1fr) 248px;gap:14px;margin-top:17px;align-items:start}.panel{background:linear-gradient(180deg,#1a2836,#131e29);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:15px}.portrait{text-align:center;padding:8px 5px 14px;border-bottom:1px solid var(--line)}.portrait svg{width:105px;height:115px;filter:drop-shadow(0 8px 7px #0007);animation:bob 2.5s ease-in-out infinite}.portrait h2{font-size:17px;margin:2px 0}.portrait p{font-size:10px;color:var(--muted);margin:4px}.rank{display:inline-block;font-size:8px;letter-spacing:.13em;color:var(--gold);background:#344354;padding:5px 8px;border-radius:99px;margin-top:5px}.progress{padding:14px 1px 8px}.progress-row{display:flex;justify-content:space-between;font-size:10px;margin-bottom:8px}.progress-row b{color:var(--gold)}.bar{height:7px;border-radius:99px;background:#2c3b49;overflow:hidden}.bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#d99b52,#f4d18b);transition:width .3s}.tasks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}.tasks li{font-size:10px;color:#aab8c2;display:flex;align-items:center;gap:8px}.dot{width:17px;height:17px;border:1px solid #5b6c7c;border-radius:50%;display:grid;place-items:center;font-size:9px}.tasks .done{color:#e0eee4}.tasks .done .dot{background:#285b45;border-color:#61a27f}.tip{font-size:9px;line-height:1.6;color:#9baab6;background:#27384780;border-radius:9px;padding:10px;margin-top:14px}.center{min-width:0}.casehead{display:flex;justify-content:space-between;align-items:end;gap:10px;padding:1px 3px 11px}.casehead h2{font:600 clamp(21px,2.7vw,30px) Georgia,serif;margin:5px 0 3px}.casehead p{font-size:10px;color:var(--muted);margin:0}.status{font-size:9px;color:var(--gold);border:1px solid #80633d;border-radius:7px;padding:7px 9px;white-space:nowrap}.scene-card{overflow:hidden;border:1px solid #4b5e70;border-radius:15px;background:#293b4d}.scene-head,.scene-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#172431;padding:10px 13px;font-size:9px}.scene-head strong{letter-spacing:.13em}.scene-head span,.scene-foot{color:#aebbc5}.scene{position:relative;aspect-ratio:16/9;min-height:250px;overflow:hidden}.scene svg.room{width:100%;height:100%;display:block}.hotspot{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border:2px solid #fff0bd;border-radius:50%;background:#efc66a35;box-shadow:0 0 0 6px #f2c66a22,0 0 19px #f0c36aaa;display:grid;place-items:center;animation:pulse 1.9s infinite;font-weight:900}.hotspot:hover{transform:translate(-50%,-50%) scale(1.13)}.hotspot.found{animation:none;background:#3b9d7060;border-color:#91e0b5;color:#e3ffed;box-shadow:0 0 0 5px #5cc18b20}.scene-tip{position:absolute;bottom:11px;left:12px;background:#101923d9;border:1px solid #ffffff30;border-radius:7px;padding:8px 10px;font-size:9px;color:#efe4cd}.scene-foot b{color:var(--gold)}.lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.lower .panel{padding:13px;min-height:98px}.subhead{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}.subhead b{font-size:9px;letter-spacing:.14em}.subhead small{font-size:8px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:9px;padding:7px 8px;border:1px solid #41566a;background:#223344;border-radius:7px;color:#dce5e8}.empty{font-size:9px;color:#8fa0ae;border:1px dashed #4a5b6b;padding:8px;border-radius:7px}.timeline{font-size:9px;color:#b6c2cb;display:flex;flex-wrap:wrap;gap:9px}.timeline b{color:var(--gold)}.suspects{display:grid;gap:8px}.suspect{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px;border:1px solid #394e61;border-radius:10px;background:#1d2c3b}.suspect:hover{border-color:var(--gold);background:#263a4c}.suspect.talked{border-color:#559473}.face{width:38px;height:39px;border-radius:9px;background:#334a5e;display:grid;place-items:center;font-size:22px}.who{flex:1}.who b{display:block;font-size:10px}.who small{display:block;color:#9eacb9;font-size:9px;margin-top:3px}.check{color:#9aaab7}.talked .check{color:var(--mint)}.accuse{margin-top:13px;width:100%;border:0;border-radius:9px;padding:12px;background:linear-gradient(135deg,#d49a52,#f0ca80);color:#17212c;font-weight:950;font-size:10px;letter-spacing:.08em}.accuse:disabled{opacity:.4;filter:grayscale(1);cursor:not-allowed}.unlock{font-size:9px;color:#98a8b5;line-height:1.55;margin-top:10px}.footer{text-align:center;color:#778997;font-size:8px;letter-spacing:.16em;padding:21px}.footer b{color:#d8b875}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#182c26;border:1px solid #54816d;color:#d9f5e6;padding:11px 14px;border-radius:10px;font-size:11px;transition:.2s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}.backdrop{position:fixed;inset:0;background:#050a10d9;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}.backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:88vh;overflow:auto;border:1px solid #53677b;border-radius:16px;background:linear-gradient(180deg,#223344,#131e29);box-shadow:0 25px 90px #000b}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 17px;border-bottom:1px solid #405366}.modal-head b{font-size:9px;color:var(--gold);letter-spacing:.17em}.close{width:30px;height:30px;border:1px solid #4b5f72;background:#1a2a39;border-radius:8px;font-size:18px}.modal-body{padding:18px}.modal-body h2{font:600 25px Georgia,serif;margin:0 0 8px}.modal-body p{color:#becbd3;font-size:12px;line-height:1.7;margin:8px 0 13px}.clue-art{height:105px;background:radial-gradient(circle,#586b7c,#293d50);border:1px solid #526578;border-radius:11px;display:grid;place-items:center;font-size:47px;margin-bottom:14px}.insight{background:#2c3d4d;border-left:3px solid var(--gold);padding:11px;border-radius:0 8px 8px 0;font-size:10px;line-height:1.65;color:#e9dcc1}.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.primary,.secondary{padding:10px 13px;border:0;border-radius:8px;font-size:10px;font-weight:850}.primary{background:var(--gold);color:#18232e}.secondary{background:#2b3e50;border:1px solid #516477}.dialogue{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start}.dialogue-face{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:#354d62;font-size:27px;flex:none}.bubble{padding:11px 12px;border:1px solid #475e72;border-radius:4px 11px 11px 11px;background:#182939;font-size:11px;line-height:1.65;color:#e8ece9}.choices{display:grid;gap:8px}.choice{padding:11px 12px;border:1px solid #50657a;background:#24384b;border-radius:9px;text-align:left;font-size:11px;line-height:1.5}.choice:hover{border-color:var(--gold)}.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pick{border:1px solid #52687c;background:#203344;border-radius:10px;padding:12px 5px;display:grid;justify-items:center;gap:5px}.pick:hover{border-color:var(--gold)}.pick span{font-size:27px}.pick b{font-size:10px}.pick small{font-size:9px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stat{padding:10px 5px;text-align:center;border:1px solid #4a6175;background:#273b4d;border-radius:9px}.stat b{display:block;font-size:18px;color:var(--gold)}.stat small{font-size:8px;color:#aebac4}.result{text-align:center}.result-icon{font-size:46px}.result p{text-align:left}@keyframes pulse{50%{box-shadow:0 0 0 10px #f2c66a12,0 0 25px #f0c36a}}@keyframes bob{50%{transform:translateY(-4px)}}
+@media(max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:1/-1}.suspects{grid-template-columns:repeat(3,1fr)}.unlock{display:inline-block;margin-left:10px}}
+@media(max-width:720px){.app{padding:11px}.top{align-items:flex-start}.brand strong{font-size:11px}.pill,.hint{display:none}.layout{grid-template-columns:1fr;gap:10px;margin-top:12px}.left{display:grid;grid-template-columns:95px 1fr;align-items:center;padding:10px;gap:8px}.portrait{grid-row:span 2;padding:0;border:0}.portrait svg{width:82px;height:90px}.portrait h2{font-size:14px}.portrait p{font-size:9px}.rank{font-size:7px}.progress{padding:4px}.tasks{grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.tasks li{font-size:9px}.tip{display:none}.right{grid-column:auto}.suspects{grid-template-columns:1fr}.scene{min-height:220px;aspect-ratio:4/3}.lower{grid-template-columns:1fr}.casehead h2{font-size:23px}.footer{font-size:7px}}
+@media(max-width:390px){.btn{padding:8px;font-size:9px}.scene{min-height:200px}.picker{grid-template-columns:1fr}.pick{grid-template-columns:35px 1fr;justify-items:start;text-align:left}.pick small{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">DM</div><div><strong>DETECTIVE MEHUL</strong><small>INTERACTIVE MYSTERY FILES</small></div></div>
+ <div class="actions"><span class="pill">SEASON 01 · CASE 001</span><button class="btn" id="soundBtn">♫ Sound: Off</button><button class="btn" id="resetBtn">↻ Restart case</button></div>
+</header>
+<section class="intro"><div><div class="eyebrow">A CARTOON DETECTIVE ADVENTURE</div><h1>Every clue tells a story.</h1><p>Explore the scene, question the suspects and uncover the truth.</p></div><div class="hint">✦ <b>Detective Mehul</b><br>Case-solving adventure</div></section>
+<main class="layout">
+ <aside class="panel side left">
+  <section class="portrait">
+   <svg viewBox="0 0 130 145" role="img" aria-label="Cartoon portrait of Mehul"><ellipse cx="65" cy="137" rx="42" ry="7" fill="#0007"/><path d="M23 137Q25 99 47 91H83Q105 101 107 137Z" fill="#263d52" stroke="#be8a57" stroke-width="3"/><path d="M46 98L65 117 84 98 75 137H55Z" fill="#f0e2c9"/><ellipse cx="65" cy="57" rx="31" ry="36" fill="#c98e64"/><path d="M34 55Q30 15 66 14Q103 14 98 58L88 43Q65 34 42 49Z" fill="#202b35"/><path d="M28 43Q63 12 102 42L99 52Q65 40 30 54Z" fill="#17222c"/><path d="M32 48Q64 32 99 48" stroke="#bb8b55" stroke-width="5" fill="none"/><ellipse cx="53" cy="63" rx="3" ry="4" fill="#1d252c"/><ellipse cx="77" cy="63" rx="3" ry="4" fill="#1d252c"/><path d="M65 64L61 78Q65 82 70 78" fill="none" stroke="#85523e" stroke-width="2"/><path d="M54 89Q65 95 77 88" fill="none" stroke="#6e3d32" stroke-width="3" stroke-linecap="round"/></svg>
+   <h2>Mehul</h2><p>Junior Detective · Rank 01</p><span class="rank">CASE APPRENTICE</span>
+  </section>
+  <section class="progress"><div class="progress-row"><span>CASE PROGRESS</span><b id="progressText">0 / 7</b></div><div class="bar"><span id="progressBar"></span></div>
+   <ul class="tasks"><li id="taskClues"><span class="dot">1</span>Find 4 clues</li><li id="taskPeople"><span class="dot">2</span>Question 3 people</li><li id="taskSolve"><span class="dot">3</span>Solve the case</li></ul>
+  </section>
+  <div class="tip">DETECTIVE TIP<br>Look for details that connect a person to the scene. A clue is strongest when another clue confirms it.</div>
+ </aside>
+ <section class="center">
+  <div class="casehead"><div><div class="eyebrow">CASE FILE 001 · ORIGINAL STORY</div><h2>The Vanishing Sapphire</h2><p>Royal Haveli · Friday, 8:15 PM · A priceless jewel has disappeared.</p></div><span class="status" id="statusLabel">INVESTIGATION OPEN</span></div>
+  <div class="scene-card">
+   <div class="scene-head"><strong>SCENE 01 / THE ROYAL GALLERY</strong><span>Tap glowing objects to inspect</span></div>
+   <div class="scene" id="scene">
+    <svg class="room" viewBox="0 0 960 540" role="img" aria-label="Illustrated royal gallery with a window, display case, table and footprints">
+     <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#687f91"/><stop offset="1" stop-color="#34485b"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#795744"/><stop offset="1" stop-color="#29252b"/></linearGradient><linearGradient id="window" x2="0" y2="1"><stop stop-color="#c2dfe0"/><stop offset="1" stop-color="#5f8798"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#d2e9e7" stop-opacity=".65"/><stop offset="1" stop-color="#53788c" stop-opacity=".15"/></linearGradient></defs>
+     <rect width="960" height="540" fill="url(#wall)"/><rect y="0" width="960" height="43" fill="#253746"/><path d="M0 49H960M0 323H960" stroke="#bd9864" stroke-width="9"/>
+     <g opacity=".35" stroke="#e1c99d" stroke-width="3" fill="none"><path d="M60 60V302M900 60V302M60 60H900M60 302H900"/></g>
+     <rect x="65" y="82" width="235" height="216" rx="5" fill="#283b4b" stroke="#b88d5b" stroke-width="9"/><rect x="80" y="96" width="205" height="188" fill="url(#window)" stroke="#e0bd82" stroke-width="4"/><path d="M182 97V284M81 190H284" stroke="#70583e" stroke-width="9"/><path d="M83 104L169 190 83 278M282 104L196 190 282 278" stroke="#fff" stroke-width="3" opacity=".3" fill="none"/>
+     <path d="M0 332Q210 310 480 338T960 330V540H0Z" fill="url(#floor)"/><ellipse cx="492" cy="454" rx="315" ry="55" fill="#090d12" opacity=".4"/><path d="M160 430Q190 360 490 365Q790 360 820 430L787 510H195Z" fill="#74434c" stroke="#d7b475" stroke-width="9"/><path d="M190 435Q490 382 790 435" fill="none" stroke="#d3b278" stroke-width="5"/>
+     <rect x="362" y="175" width="231" height="13" rx="5" fill="#b9894f"/><rect x="375" y="188" width="206" height="143" rx="7" fill="#243646" stroke="#d6b477" stroke-width="8"/><rect x="390" y="199" width="176" height="117" fill="url(#glass)" stroke="#c2d8d4" stroke-width="2"/><path d="M390 200L565 315" stroke="#fff" stroke-width="3" opacity=".3"/><rect x="406" y="306" width="145" height="15" rx="3" fill="#896441"/><path d="M417 330V391M539 330V391" stroke="#ac8050" stroke-width="13"/><path d="M389 392H566" stroke="#d0a56d" stroke-width="7"/>
+     <rect x="680" y="245" width="182" height="15" rx="4" fill="#a17a52"/><rect x="694" y="260" width="153" height="97" fill="#624939"/><path d="M708 355V423M833 355V423" stroke="#b58c5b" stroke-width="12"/><rect x="691" y="228" width="161" height="18" rx="4" fill="#c8a06a"/><path d="M760 225Q736 199 757 174Q782 169 790 203Q789 218 760 225Z" fill="#a6b7bd"/>
+     <rect x="89" y="344" width="90" height="18" rx="4" fill="#9b7149"/><path d="M100 362V426M166 362V426" stroke="#b58b5a" stroke-width="8"/><rect x="104" y="320" width="62" height="24" rx="8" fill="#c1c9c1"/>
+     <path d="M320 62H640V148H320Z" fill="#283746" stroke="#b68b58" stroke-width="7"/><rect x="341" y="80" width="278" height="50" fill="#899da4"/><path d="M365 116Q480 66 595 116" stroke="#c8a66e" stroke-width="4" fill="none"/><circle cx="480" cy="105" r="17" fill="#d7b87b"/>
+     <g fill="#171e25" opacity=".72"><ellipse cx="122" cy="457" rx="13" ry="8" transform="rotate(-20 122 457)"/><ellipse cx="151" cy="475" rx="12" ry="7" transform="rotate(-20 151 475)"/><ellipse cx="179" cy="492" rx="10" ry="6" transform="rotate(-20 179 492)"/></g>
+     <text x="480" y="520" text-anchor="middle" fill="#ecd4aa" font-family="Georgia" font-size="13" letter-spacing="5">THE ROYAL GALLERY</text>
+    </svg>
+    <button class="hotspot" style="left:50%;top:47%" data-clue="display" aria-label="Inspect empty jewel case">1</button>
+    <button class="hotspot" style="left:78%;top:51%" data-clue="thread" aria-label="Inspect blue silk thread">2</button>
+    <button class="hotspot" style="left:19%;top:68%" data-clue="prints" aria-label="Inspect muddy footprints">3</button>
+    <button class="hotspot" style="left:50%;top:21%" data-clue="receipt" aria-label="Inspect locksmith receipt">4</button>
+    <div class="scene-tip">✦ Explore every glowing object to uncover the truth.</div>
+   </div>
+   <div class="scene-foot"><span>LOCATION: <b>ROYAL HAVELI · GALLERY</b></span><span>CLUES FOUND: <b id="clueCount">0 / 4</b></span></div>
+  </div>
+  <div class="lower">
+   <section class="panel"><div class="subhead"><b>YOUR EVIDENCE</b><small id="evidenceState">Nothing collected yet</small></div><div class="chips" id="evidenceChips"><span class="empty">Inspect glowing objects to collect clues</span></div></section>
+   <section class="panel"><div class="subhead"><b>CASE TIMELINE</b><small>FRIDAY NIGHT</small></div><div class="timeline"><span><b>8:00</b> Gallery secured</span><span>→</span><span><b>8:05</b> Lights flicker</span><span>→</span><span><b>8:15</b> Jewel missing</span></div></section>
+  </div>
+ </section>
+ <aside class="panel side right">
+  <h3 style="font-size:10px;letter-spacing:.15em;margin:0 0 12px">PEOPLE OF INTEREST</h3>
+  <div class="suspects">
+   <button class="suspect" data-suspect="tara"><span class="face">👩🏻</span><span class="who"><b>Tara Sen</b><small>Personal assistant</small></span><span class="check">○</span></button>
+   <button class="suspect" data-suspect="raghav"><span class="face">🧔🏽</span><span class="who"><b>Raghav</b><small>Head guard</small></span><span class="check">○</span></button>
+   <button class="suspect" data-suspect="kabir"><span class="face">👨🏽‍🍳</span><span class="who"><b>Kabir</b><small>Royal chef</small></span><span class="check">○</span></button>
+  </div>
+  <button class="accuse" id="accuseBtn" disabled>⚖ MAKE AN ACCUSATION</button>
+  <p class="unlock" id="unlockHint">Collect all 4 clues and question all 3 people to unlock your final deduction.</p>
+ </aside>
+</main>
+<footer class="footer">AN ORIGINAL DETECTIVE ADVENTURE · <b>DETECTIVE MEHUL</b> · EPISODE 01</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><b id="modalKicker">CASE EVIDENCE</b><button class="close" id="closeModal" aria-label="Close">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<script>
+(function(){
+'use strict';
+const clues={
+ display:{title:'The Empty Display Case',icon:'💎',text:'The velvet tray is empty, but the lock is completely undamaged. There are no signs of forced entry. Whoever took the sapphire knew how to open the case.',insight:'The thief likely used a key. This was a planned theft, not a random break-in.'},
+ thread:{title:'A Blue Silk Thread',icon:'🧵',text:'A tiny strand of blue silk is caught in the display-case latch. It looks freshly torn, and the weave is unusually fine.',insight:'Tara was wearing a blue silk shawl tonight. Keep this clue in mind when you question her.'},
+ prints:{title:'Muddy Footprints',icon:'👣',text:'Three muddy prints lead from the staff corridor towards the gallery. The heel pattern is narrow and the tread is almost clean — the person wiped their shoes before entering.',insight:'Someone tried to hide their route. The prints alone do not identify the person.'},
+ receipt:{title:'A Locksmith Receipt',icon:'🗝️',text:'Behind the painting you find a folded receipt: “One duplicate gallery key — collected at 6:40 PM.” The customer field has been scratched, but the initials “T.S.” are still visible.',insight:'The initials match Tara Sen. Combined with the blue silk thread, this is a serious lead.'}
+};
+const suspects={
+ tara:{name:'Tara Sen',role:'Personal assistant',icon:'👩🏻',intro:'Tara looks composed, but she keeps adjusting the edge of her blue shawl. She arranged the gallery this evening.',questions:[
+ {q:'Where were you when the lights went out?',a:'I was in the library. I did not go anywhere near the gallery.',note:'Tara says she stayed in the library. Her statement conflicts with the duplicate-key receipt bearing her initials.'},
+ {q:'Why is your shawl missing a thread?',a:'It must have snagged somewhere. I have no idea how it reached the gallery lock.',note:'Tara cannot explain the blue silk thread caught in the display-case latch.'}]},
+ raghav:{name:'Raghav',role:'Head guard',icon:'🧔🏽',intro:'Raghav stands straight with his hands behind his back. He seems nervous, but answers directly.',questions:[
+ {q:'Who had access to the gallery key?',a:'I kept the master key in the guard office. Only the owner and office staff could request a duplicate.',note:'Raghav confirms that a duplicate key could be made through the office. The receipt points to Tara.'},
+ {q:'Where were you at 8:05 PM?',a:'At the front gate. The visitor register and gate camera will show that I never entered the gallery.',note:'Raghav offers a checkable alibi. Nothing found so far contradicts his statement.'}]},
+ kabir:{name:'Kabir',role:'Royal chef',icon:'👨🏽‍🍳',intro:'Kabir has a kitchen towel over one shoulder. He seems worried the staff will be blamed.',questions:[
+ {q:'Did you enter the gallery tonight?',a:'No, sir. I was preparing dinner. I took a tray to the dining hall, not the gallery.',note:'Kabir says he stayed near the kitchen. Dinner service gives investigators a way to check his timeline.'},
+ {q:'Did you notice anyone near the gallery?',a:'I saw Tara walking out of the office corridor around eight. She looked like she was in a hurry.',note:'Kabir places Tara near the office corridor shortly before the sapphire disappeared.'}]}
+};
+const SAVE='detective-mehul-case-001';
+const state={found:new Set(),talked:new Set(),asked:{},wrong:0,finished:false,sound:false};
+const $=s=>document.querySelector(s),modal=$('#backdrop'),body=$('#modalBody');
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({found:[...state.found],talked:[...state.talked],asked:state.asked,wrong:state.wrong,finished:state.finished}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(SAVE)||'null');if(!s)return;(s.found||[]).forEach(x=>{if(clues[x])state.found.add(x)});(s.talked||[]).forEach(x=>{if(suspects[x])state.talked.add(x)});state.asked=s.asked||{};state.wrong=Number(s.wrong)||0;state.finished=!!s.finished}catch(e){}}
+function open(kicker,html){$('#modalKicker').textContent=kicker;body.innerHTML=html;modal.classList.add('open');$('#closeModal').focus()}
+function close(){modal.classList.remove('open')}
+function update(){
+ const c=state.found.size,t=state.talked.size,n=c+t;
+ $('#clueCount').textContent=c+' / 4';$('#progressText').textContent=n+' / 7';$('#progressBar').style.width=(n/7*100)+'%';
+ $('#evidenceState').textContent=c?c+' evidence item'+(c===1?'':'s')+' secured':'Nothing collected yet';
+ $('#evidenceChips').innerHTML=c?[...state.found].map(id=>'<span class="chip">'+clues[id].icon+' '+clues[id].title+'</span>').join(''):'<span class="empty">Inspect glowing objects to collect clues</span>';
+ const tasks={taskClues:c===4,taskPeople:t===3,taskSolve:state.finished};
+ Object.keys(tasks).forEach(id=>{const li=$('#'+id);li.classList.toggle('done',tasks[id]);li.querySelector('.dot').textContent=tasks[id]?'✓':({taskClues:'1',taskPeople:'2',taskSolve:'3'}[id])});
+ document.querySelectorAll('.hotspot').forEach(b=>{const yes=state.found.has(b.dataset.clue);b.classList.toggle('found',yes);b.textContent=yes?'✓':String(Object.keys(clues).indexOf(b.dataset.clue)+1)});
+ document.querySelectorAll('.suspect').forEach(b=>{const yes=state.talked.has(b.dataset.suspect);b.classList.toggle('talked',yes);b.querySelector('.check').textContent=yes?'✓':'○'});
+ const ready=c===4&&t===3&&!state.finished;$('#accuseBtn').disabled=!ready;
+ $('#unlockHint').textContent=state.finished?'Case closed. Restart to investigate again.':ready?'All evidence collected. Your final deduction is ready.':'Collect '+(4-c)+' more clue(s) and question '+(3-t)+' more person(s) to unlock your final deduction.';
+ $('#statusLabel').textContent=state.finished?'CASE CLOSED':ready?'READY TO SOLVE':'INVESTIGATION OPEN';save();
+}
+function beep(freq,duration){if(!state.sound)return;try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=freq;gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);osc.onended=()=>ctx.close()}catch(e){}}
+document.querySelectorAll('.hotspot').forEach(b=>b.addEventListener('click',()=>{
+ const id=b.dataset.clue,c=clues[id];
+ state.found.add(id);update();
+ open('EVIDENCE COLLECTED','<div class="clue-art">'+c.icon+'</div><h2 id="modalTitle">'+c.title+'</h2><p>'+c.text+'</p><div class="insight">MEHUL’S NOTE: '+c.insight+'</div><div class="actions-row"><button class="primary" id="ok">Add to evidence board</button></div>');
+ $('#ok').onclick=()=>{close();toast('Evidence added to your case file.')};beep(560,.08);
+}));
+function showSuspect(id){
+ const s=suspects[id];state.asked[id]=Array.isArray(state.asked[id])?state.asked[id]:[];
+ function questions(){
+  const remaining=s.questions.map((q,i)=>({q,i})).filter(x=>state.asked[id].indexOf(x.i)<0);
+  if(!remaining.length){state.talked.add(id);update();body.innerHTML='<div class="dialogue"><div class="dialogue-face">'+s.icon+'</div><div class="bubble">I have told you everything I know, Detective.</div></div><h2 id="modalTitle">Interview complete</h2><p>'+s.name+' has answered both questions. Compare the statements with your evidence.</p><div class="insight">'+s.questions.map(x=>x.note).join(' ')+'</div><div class="actions-row"><button class="primary" id="done">Return to investigation</button></div>';$('#done').onclick=close;return}
+  body.innerHTML='<div class="dialogue"><div class="dialogue-face">'+s.icon+'</div><div class="bubble">'+s.intro+'</div></div><h2 id="modalTitle">Question '+s.name+'</h2><p>Choose what Mehul should ask.</p><div class="choices">'+remaining.map(x=>'<button class="choice" data-q="'+x.i+'">“'+x.q.q+'”</button>').join('')+'</div>';
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=s.questions[Number(b.dataset.q)];state.asked[id].push(Number(b.dataset.q));save();body.innerHTML='<div class="dialogue"><div class="dialogue-face">'+s.icon+'</div><div class="bubble">'+q.a+'</div></div><h2 id="modalTitle">Mehul’s observation</h2><p>'+q.q+'</p><div class="insight">CASE NOTE: '+q.note+'</div><div class="actions-row"><button class="primary" id="next">Continue interview</button></div>';$('#next').onclick=questions;beep(430,.07)});
+ }
+ open('SUSPECT INTERVIEW','<div class="dialogue"><div class="dialogue-face">'+s.icon+'</div><div class="bubble">'+s.intro+'</div></div><h2 id="modalTitle">Interview: '+s.name+'</h2><p>'+s.role+' · Royal Haveli staff</p><div class="actions-row"><button class="primary" id="start">Start asking questions →</button></div>');
+ $('#start').onclick=questions;
+}
+document.querySelectorAll('.suspect').forEach(b=>b.addEventListener('click',()=>showSuspect(b.dataset.suspect)));
+$('#accuseBtn').addEventListener('click',()=>{
+ if($('#accuseBtn').disabled)return;
+ open('FINAL DEDUCTION','<h2 id="modalTitle">Who took the sapphire?</h2><p>The display case was opened with a key, a blue silk thread was caught on its latch, and a duplicate-key receipt carries someone’s initials. Choose carefully.</p><div class="picker"><button class="pick" data-pick="tara"><span>👩🏻</span><b>Tara Sen</b><small>Personal assistant</small></button><button class="pick" data-pick="raghav"><span>🧔🏽</span><b>Raghav</b><small>Head guard</small></button><button class="pick" data-pick="kabir"><span>👨🏽‍🍳</span><b>Kabir</b><small>Royal chef</small></button></div>');
+ body.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>accuse(b.dataset.pick));
+});
+function accuse(id){
+ if(id==='tara'){
+  state.finished=true;update();
+  open('CASE SOLVED · EXCELLENT WORK','<div class="result"><div class="result-icon">🏆</div><h2 id="modalTitle">You solved the case, Detective!</h2><p>Tara Sen took the sapphire. She arranged a duplicate key, entered the gallery during the brief blackout, and caught her blue shawl on the latch. Her claim that she never went near the gallery exposed the lie.</p></div><div class="stats"><div class="stat"><b>'+state.found.size+'/4</b><small>CLUES FOUND</small></div><div class="stat"><b>'+state.talked.size+'/3</b><small>INTERVIEWS</small></div><div class="stat"><b>'+Math.max(0,100-state.wrong*15)+'%</b><small>DEDUCTION SCORE</small></div></div><div class="insight">FINAL REPORT: The undamaged lock proves the thief used a key. The receipt with “T.S.” and the blue silk thread connect Tara to the gallery. Kabir places her near the office corridor, while Raghav’s master key remained in the guard office.</div><div class="actions-row"><button class="primary" id="restartCase">Play case again</button><button class="secondary" id="review">Review evidence</button></div>');
+  $('#restartCase').onclick=restart;$('#review').onclick=close;beep(760,.22);
+ }else{
+  state.wrong++;save();
+  open('DEDUCTION NOT PROVEN','<div class="result"><div class="result-icon">🕵️</div><h2 id="modalTitle">Not enough proof yet.</h2><p>You accused '+suspects[id].name+', but the evidence does not support that conclusion. A detective must connect the clues, not simply choose the most suspicious person.</p></div><div class="insight">Review the duplicate-key receipt, blue silk thread and interview statements. You can make another accusation when ready.</div><div class="actions-row"><button class="primary" id="tryAgain">Review the case</button></div>');
+  $('#tryAgain').onclick=()=>{close();toast('Keep investigating. Your evidence is saved.')};
+ }
+}
+function restart(){state.found.clear();state.talked.clear();state.asked={};state.wrong=0;state.finished=false;close();update();toast('A fresh case file is ready.')}
+$('#resetBtn').onclick=()=>{if(confirm('Restart this case and clear your investigation progress?'))restart()};
+$('#closeModal').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#soundBtn').onclick=()=>{state.sound=!state.sound;$('#soundBtn').textContent='♫ Sound: '+(state.sound?'On':'Off');if(state.sound)beep(520,.1)};
+load();update();
+})();
+</script>
+</body>
+</html>
